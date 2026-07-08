@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="section">
+
+        <a href="dashboard.html" class="back-btn">
+            ←
+        </a>
+
+        </a>
+        <h2>Add New Project</h2>
+
+        <div class="contact-box">
+
+            <form id="projectForm">
+
+                <input type="text" id="projectName" placeholder="Project Name" required>
+
+                <input type="text" id="projectCategory" placeholder="Project Category" required>
+
+                <input type="url" id="projectLink" placeholder="Project Link" required>
+
+                <textarea id="projectDescription" rows="5" placeholder="Project Description"></textarea>
+
+                <button type="submit" class="btn primary">
+                    Add Project
+                </button>
+                <h2>Add New Project</h2>
+
+
+
+                <h3 style="color:white; margin-top:40px;">Saved Projects</h3>
+                <div id="projectList"></div>
+
+
+
+        </div>
+
+        <br>
+
+        <a href="dashboard.html" class="btn secondary">
+            Back to Dashboard
+        </a>
+
+
+    </section>
+    <script>
+
+        function displayProjects() {
+            let projects = JSON.parse(localStorage.getItem("projects")) || [];
+            let projectList = document.getElementById("projectList");
+
+            projectList.innerHTML = "";
+
+            projects.forEach((project) => {
+                projectList.innerHTML += `
+                <div style="background:#111827;color:white;padding:15px;margin:10px auto;width:80%;border-radius:10px;text-align:left;">
+                    <h4>${project.name}</h4>
+                    <p><b>Category:</b> ${project.category}</p>
+                    <p><b>Link:</b><a href="${project.link}"target="_blank"style="color:#38bdf8;>Oen project</a></p>
+                    <p><b>Description:</b> ${project.description}</p>
+                </div>
+            `;
+            });
+        }
+
+        document.getElementById("projectForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const project = {
+                name: document.getElementById("projectName").value,
+                category: document.getElementById("projectCategory").value,
+                link: document.getElementById("projectLink").value,
+                description: document.getElementById("projectDescription").value
+            };
+
+            let projects = JSON.parse(localStorage.getItem("projects")) || [];
+            projects.push(project);
+            localStorage.setItem("projects", JSON.stringify(projects));
+
+            alert("Project Added Successfully!");
+            this.reset();
+
+            displayProjects();
+        });
+
+        displayProjects();
+
+    </script>
+
+</body>
+
+</html>
